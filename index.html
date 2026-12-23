@@ -8,7 +8,7 @@
 <meta name="description" content="Dishant Barot is a Manager at GT Solution in Surat, India, leading a 23-member cross-functional team across software development, quality assurance and marketing." />
 <link rel="canonical" href="https://dishantxp.github.io/" />
 <meta name="author" content="Dishant Barot" />
-<meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -29,6 +29,10 @@
 <meta name="twitter:description" content="Leading a 23-member team across software development, QA and marketing in Surat, India." />
 <meta name="twitter:image" content="https://dishantxp.github.io/og-image.jpg" />
 
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,29 +47,11 @@
       "image": "https://dishantxp.github.io/dishant-barot.jpg",
       "jobTitle": "Manager",
       "description": "Dishant Barot is a Manager at GT Solution in Surat, Gujarat, India, leading a 23-member cross-functional team across software development, quality assurance and marketing. He moved into technology management from a background in US healthcare revenue cycle operations.",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "GT Solution",
-        "url": "https://gtsolution.net/"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Surat",
-        "addressRegion": "Gujarat",
-        "addressCountry": "IN"
-      },
+      "worksFor": { "@type": "Organization", "name": "GT Solution", "url": "https://gtsolution.net/" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Surat", "addressRegion": "Gujarat", "addressCountry": "IN" },
       "nationality": { "@type": "Country", "name": "India" },
       "knowsLanguage": ["en", "gu", "hi"],
-      "knowsAbout": [
-        "Team Leadership",
-        "Delivery Management",
-        "Process Improvement",
-        "Quality Assurance",
-        "Release Management",
-        "Business Analysis",
-        "Stakeholder Management",
-        "Revenue Cycle Management"
-      ],
+      "knowsAbout": ["Team Leadership","Delivery Management","Process Improvement","Quality Assurance","Release Management","Business Analysis","Stakeholder Management","Revenue Cycle Management"],
       "email": "mailto:dishantbarot3007@gmail.com",
       "sameAs": [
         "https://www.linkedin.com/in/dishantbarotGT",
@@ -89,233 +75,330 @@
 
 <style>
   :root{
-    --bg:#0b0d10; --panel:#131720; --line:#222835;
-    --text:#e8ecf3; --muted:#949db0; --accent:#6ea0ff;
-    --nav:rgba(11,13,16,.82);
+    --bg:#07090d; --surface:#0e1219; --surface2:#131926;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --text:#eef2f8; --muted:#8d98ac;
+    --a1:#5b8cff; --a2:#38d9c4;
+    --nav:rgba(7,9,13,.72);
+    --glow1:rgba(91,140,255,.30); --glow2:rgba(56,217,196,.18);
+    --shadow:0 18px 50px -24px rgba(0,0,0,.9);
   }
   [data-theme="light"]{
-    --bg:#ffffff; --panel:#f6f8fb; --line:#e3e8f0;
-    --text:#15191f; --muted:#5b6575; --accent:#1f5fd8;
-    --nav:rgba(255,255,255,.86);
+    --bg:#fbfcfe; --surface:#ffffff; --surface2:#f3f6fb;
+    --line:rgba(12,18,32,.10); --line2:rgba(12,18,32,.18);
+    --text:#0d1420; --muted:#5a6679;
+    --a1:#2563eb; --a2:#0d9488;
+    --nav:rgba(251,252,254,.78);
+    --glow1:rgba(37,99,235,.18); --glow2:rgba(13,148,136,.13);
+    --shadow:0 18px 44px -26px rgba(16,30,60,.35);
   }
   @media (prefers-color-scheme: light){
     :root:not([data-theme]){
-      --bg:#ffffff; --panel:#f6f8fb; --line:#e3e8f0;
-      --text:#15191f; --muted:#5b6575; --accent:#1f5fd8;
-      --nav:rgba(255,255,255,.86);
+      --bg:#fbfcfe; --surface:#ffffff; --surface2:#f3f6fb;
+      --line:rgba(12,18,32,.10); --line2:rgba(12,18,32,.18);
+      --text:#0d1420; --muted:#5a6679;
+      --a1:#2563eb; --a2:#0d9488;
+      --nav:rgba(251,252,254,.78);
+      --glow1:rgba(37,99,235,.18); --glow2:rgba(13,148,136,.13);
+      --shadow:0 18px 44px -26px rgba(16,30,60,.35);
     }
   }
+
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth; scroll-padding-top:76px}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  html{scroll-behavior:smooth; scroll-padding-top:88px; -webkit-text-size-adjust:100%}
   body{
     margin:0; background:var(--bg); color:var(--text);
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
   a{color:inherit}
-  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
+  :focus-visible{outline:2px solid var(--a1); outline-offset:3px; border-radius:4px}
 
-  .skip{
-    position:absolute; left:-9999px; top:0; background:var(--accent); color:#fff;
-    padding:10px 16px; border-radius:0 0 8px 0; z-index:100; text-decoration:none;
+  /* ---- ambient glow ---- */
+  .glow{position:fixed; inset:0; z-index:-2; pointer-events:none; overflow:hidden}
+  .glow i{
+    position:absolute; display:block; border-radius:50%;
+    filter:blur(90px); opacity:.9;
   }
+  .glow i:nth-child(1){
+    width:620px; height:620px; top:-240px; left:-160px;
+    background:radial-gradient(circle,var(--glow1),transparent 68%);
+    animation:drift1 22s ease-in-out infinite alternate;
+  }
+  .glow i:nth-child(2){
+    width:520px; height:520px; top:280px; right:-200px;
+    background:radial-gradient(circle,var(--glow2),transparent 68%);
+    animation:drift2 26s ease-in-out infinite alternate;
+  }
+  @keyframes drift1{ to{ transform:translate3d(110px,80px,0) scale(1.14) } }
+  @keyframes drift2{ to{ transform:translate3d(-90px,-70px,0) scale(1.1) } }
+
+  .grain{
+    position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .skip{position:absolute; left:-9999px; top:0; background:var(--a1); color:#fff;
+        padding:10px 16px; border-radius:0 0 8px 0; z-index:100; text-decoration:none}
   .skip:focus{left:0}
 
-  /* nav */
-  nav{
-    position:sticky; top:0; z-index:50;
-    background:var(--nav); backdrop-filter:saturate(180%) blur(12px);
-    border-bottom:1px solid var(--line);
+  /* ---- nav ---- */
+  nav{position:sticky; top:0; z-index:50; background:var(--nav);
+      backdrop-filter:saturate(180%) blur(14px); border-bottom:1px solid var(--line)}
+  .bar{position:absolute; left:0; bottom:-1px; height:2px; width:0;
+       background:linear-gradient(90deg,var(--a1),var(--a2)); transition:width .1s linear}
+  .nav-in{max-width:820px; margin:0 auto; padding:14px 26px; display:flex; align-items:center; gap:24px}
+  .brand{font-weight:700; text-decoration:none; letter-spacing:-.02em; margin-right:auto; font-size:15.5px}
+  .brand span{
+    background:linear-gradient(90deg,var(--a1),var(--a2));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
   }
-  .nav-in{
-    max-width:760px; margin:0 auto; padding:13px 24px;
-    display:flex; align-items:center; gap:22px;
+  .jump{color:var(--muted); text-decoration:none; font-size:14px; font-weight:500;
+        position:relative; transition:color .2s}
+  .jump::after{content:""; position:absolute; left:0; bottom:-5px; width:0; height:1.5px;
+               background:linear-gradient(90deg,var(--a1),var(--a2)); transition:width .25s}
+  .jump:hover,.jump.on{color:var(--text)}
+  .jump:hover::after,.jump.on::after{width:100%}
+  #theme{background:var(--surface); border:1px solid var(--line2); color:var(--muted);
+         width:34px; height:34px; border-radius:10px; cursor:pointer; flex:none;
+         display:grid; place-items:center; font-size:14px; transition:.2s}
+  #theme:hover{color:var(--text); border-color:var(--a1); transform:translateY(-1px)}
+  @media (max-width:680px){ .jump{display:none} }
+
+  .wrap{max-width:820px; margin:0 auto; padding:0 26px 110px}
+
+  /* ---- hero ---- */
+  .hero{padding:96px 0 10px; display:flex; gap:34px; align-items:center; flex-wrap:wrap}
+  .ph{position:relative; flex:none}
+  .ph::before{
+    content:""; position:absolute; inset:-7px; border-radius:50%;
+    background:linear-gradient(135deg,var(--a1),var(--a2));
+    opacity:.5; filter:blur(10px); animation:pulse 5s ease-in-out infinite;
   }
-  .brand{font-weight:600; text-decoration:none; letter-spacing:-.01em; margin-right:auto}
-  .nav-in a.jump{
-    color:var(--muted); text-decoration:none; font-size:14.5px;
-    transition:color .15s;
+  @keyframes pulse{ 50%{opacity:.85; transform:scale(1.04)} }
+  .avatar{position:relative; width:132px; height:132px; border-radius:50%;
+          object-fit:cover; border:3px solid var(--bg); display:block}
+  .pill{
+    display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600;
+    letter-spacing:.04em; text-transform:uppercase; color:var(--muted);
+    background:var(--surface); border:1px solid var(--line);
+    padding:6px 13px; border-radius:999px; margin-bottom:16px;
   }
-  .nav-in a.jump:hover{color:var(--text)}
-  #theme{
-    background:none; border:1px solid var(--line); color:var(--muted);
-    width:34px; height:34px; border-radius:50%; cursor:pointer; flex:none;
-    display:grid; place-items:center; font-size:15px; line-height:1;
-    transition:border-color .15s, color .15s;
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--a2);
+       box-shadow:0 0 0 0 var(--a2); animation:ping 2.4s ease-out infinite}
+  @keyframes ping{ 70%{box-shadow:0 0 0 7px transparent} 100%{box-shadow:0 0 0 0 transparent} }
+  h1{font-size:clamp(34px,6.2vw,50px); line-height:1.05; margin:0 0 10px;
+     letter-spacing:-.035em; font-weight:800}
+  .role{font-size:18px; margin:0; font-weight:600}
+  .role em{font-style:normal;
+    background:linear-gradient(90deg,var(--a1),var(--a2));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+  .loc{color:var(--muted); font-size:14.5px; margin:9px 0 0}
+
+  /* ---- stats ---- */
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:46px 0 0}
+  .stat{background:var(--surface); border:1px solid var(--line); border-radius:15px;
+        padding:20px 18px; transition:.25s}
+  .stat:hover{border-color:var(--line2); transform:translateY(-3px); box-shadow:var(--shadow)}
+  .stat b{display:block; font-size:30px; font-weight:800; letter-spacing:-.03em; line-height:1.1;
+    background:linear-gradient(135deg,var(--a1),var(--a2));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+  .stat span{display:block; color:var(--muted); font-size:13px; margin-top:7px; line-height:1.4}
+  @media (max-width:560px){ .stats{grid-template-columns:1fr} }
+
+  h2{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+     margin:78px 0 20px; font-weight:700; display:flex; align-items:center; gap:13px}
+  h2::after{content:""; flex:1; height:1px; background:var(--line)}
+
+  p{margin:0 0 16px}
+  .lead{font-size:18.5px; line-height:1.6; letter-spacing:-.01em}
+  .lead strong{font-weight:700}
+
+  /* ---- principle cards ---- */
+  .cards{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:640px){ .cards{grid-template-columns:1fr} }
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:16px;
+        padding:22px 22px 24px; position:relative; overflow:hidden; transition:.25s}
+  .card::before{content:""; position:absolute; inset:0; border-radius:16px; padding:1px;
+    background:linear-gradient(135deg,var(--a1),var(--a2)); opacity:0; transition:opacity .25s;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none}
+  .card:hover{transform:translateY(-4px); box-shadow:var(--shadow)}
+  .card:hover::before{opacity:.65}
+  .num{font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.08em; display:block; margin-bottom:9px}
+  .card h3{margin:0 0 7px; font-size:16.5px; letter-spacing:-.015em; font-weight:700}
+  .card p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.6}
+
+  /* ---- timeline ---- */
+  .tl{position:relative; padding-left:28px}
+  .tl::before{content:""; position:absolute; left:5px; top:12px; bottom:12px; width:2px;
+    background:linear-gradient(180deg,var(--a1),var(--a2),transparent)}
+  .item{position:relative; padding:0 0 30px}
+  .item:last-child{padding-bottom:0}
+  .item::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px;
+    border-radius:50%; background:var(--bg); border:2.5px solid var(--a1)}
+  .item:nth-child(2)::before{border-color:var(--a2)}
+  .item:nth-child(3)::before{border-color:var(--muted)}
+  .when{color:var(--muted); font-size:12.5px; font-weight:600; letter-spacing:.05em;
+        text-transform:uppercase; margin:0 0 5px}
+  .item h3{margin:0 0 3px; font-size:17px; font-weight:700; letter-spacing:-.015em}
+  .org{color:var(--muted); font-size:14.5px; margin:0 0 9px; font-weight:500}
+  .item p.d{margin:0; color:var(--muted); font-size:14.5px; line-height:1.6}
+
+  .tags{display:flex; flex-wrap:wrap; gap:9px}
+  .tags span{font-size:13px; color:var(--muted); background:var(--surface);
+    border:1px solid var(--line); border-radius:8px; padding:7px 13px; transition:.2s; cursor:default}
+  .tags span:hover{color:var(--text); border-color:var(--a1); transform:translateY(-2px)}
+
+  .links{display:flex; flex-wrap:wrap; gap:11px; margin-top:6px}
+  .links a{display:inline-flex; align-items:center; padding:11px 20px; border-radius:11px;
+    border:1px solid var(--line2); background:var(--surface); text-decoration:none;
+    font-size:14.5px; font-weight:600; transition:.22s}
+  .links a:hover{border-color:transparent; transform:translateY(-2px); box-shadow:var(--shadow);
+    background:linear-gradient(135deg,var(--a1),var(--a2)); color:#fff}
+
+  footer{margin-top:86px; color:var(--muted); font-size:13.5px; border-top:1px solid var(--line);
+    padding-top:26px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+  /* ---- reveal ---- */
+  .rv{opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1; transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1; transform:none; transition:none}
+    .glow i,.ph::before,.dot{animation:none}
+    *{transition-duration:.01ms !important}
   }
-  #theme:hover{border-color:var(--accent); color:var(--accent)}
-  @media (max-width:620px){ .nav-in a.jump{display:none} }
-
-  .wrap{max-width:760px; margin:0 auto; padding:64px 24px 96px}
-
-  header{display:flex; gap:24px; align-items:center; flex-wrap:wrap}
-  .avatar{
-    width:112px; height:112px; border-radius:50%; object-fit:cover;
-    border:2px solid var(--line); background:var(--panel); flex:none;
-  }
-  h1{font-size:35px; line-height:1.15; margin:0 0 7px; letter-spacing:-.025em}
-  .role{color:var(--text); font-size:17px; margin:0; font-weight:500}
-  .loc{color:var(--muted); font-size:14px; margin:7px 0 0}
-
-  h2{
-    font-size:12.5px; letter-spacing:.1em; text-transform:uppercase;
-    color:var(--muted); margin:58px 0 16px; font-weight:600;
-  }
-  p{margin:0 0 15px}
-  .lead{font-size:17.5px; line-height:1.6}
-
-  .prin{border-left:2px solid var(--line); padding:2px 0 2px 18px; margin:0 0 22px}
-  .prin h3{margin:0 0 5px; font-size:16px; letter-spacing:-.01em}
-  .prin p{margin:0; color:var(--muted); font-size:14.8px}
-
-  .row{display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--line)}
-  .row:last-child{border-bottom:0}
-  .when{color:var(--muted); font-size:13.5px; flex:none; width:118px; padding-top:2px}
-  .what h3{margin:0 0 3px; font-size:16px}
-  .what .org{color:var(--muted); font-size:14.5px; margin:0 0 8px}
-  .what p{margin:0; color:var(--muted); font-size:14.8px}
-
-  .tags{display:flex; flex-wrap:wrap; gap:8px}
-  .tags span{
-    font-size:13px; color:var(--muted); background:var(--panel);
-    border:1px solid var(--line); border-radius:6px; padding:6px 11px;
-  }
-
-  .links{display:flex; flex-wrap:wrap; gap:10px; margin-top:4px}
-  .links a{
-    display:inline-flex; align-items:center; gap:7px;
-    padding:10px 17px; border-radius:999px;
-    border:1px solid var(--line); background:var(--panel);
-    text-decoration:none; font-size:14.5px;
-    transition:border-color .15s, color .15s, transform .15s;
-  }
-  .links a:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-1px)}
-
-  footer{
-    margin-top:72px; color:var(--muted); font-size:13.5px;
-    border-top:1px solid var(--line); padding-top:22px;
-    display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
-  }
-
-  @media (max-width:580px){
-    .wrap{padding:44px 20px 72px}
-    h1{font-size:29px}
-    .avatar{width:92px; height:92px}
-    .row{flex-direction:column; gap:5px}
-    .when{width:auto}
+  @media (max-width:560px){
+    .wrap{padding:0 20px 80px}
+    .hero{padding:64px 0 6px; gap:24px}
+    .avatar{width:104px; height:104px}
   }
 </style>
 </head>
 <body>
 
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
 <a class="skip" href="#main">Skip to content</a>
 
 <nav>
   <div class="nav-in">
-    <a class="brand" href="#top">Dishant Barot</a>
+    <a class="brand" href="#top">Dishant <span>Barot</span></a>
     <a class="jump" href="#about">About</a>
     <a class="jump" href="#approach">Approach</a>
     <a class="jump" href="#experience">Experience</a>
     <a class="jump" href="#contact">Contact</a>
     <button id="theme" type="button" aria-label="Switch colour theme">◐</button>
   </div>
+  <div class="bar" id="bar"></div>
 </nav>
 
 <div class="wrap" id="top">
 <main id="main">
 
-  <header>
-    <img class="avatar" src="dishant-barot.jpg" alt="Dishant Barot"
-         width="112" height="112" onerror="this.style.display='none'" />
+  <section class="hero">
+    <div class="ph">
+      <img class="avatar" src="dishant-barot.jpg" alt="Dishant Barot"
+           width="132" height="132" onerror="this.style.display='none'" />
+    </div>
     <div>
+      <span class="pill"><i class="dot"></i> Open to connecting</span>
       <h1>Dishant Barot</h1>
-      <p class="role">Manager at GT Solution</p>
+      <p class="role">Manager at <em>GT Solution</em></p>
       <p class="loc">Surat, Gujarat, India</p>
     </div>
-  </header>
+  </section>
 
-  <h2 id="about">About</h2>
-  <p class="lead"><strong>Dishant Barot</strong> is a Manager at <strong>GT Solution</strong> in
-     Surat, India, leading a cross-functional team of 23 across software development,
-     quality assurance and marketing.</p>
-  <p>He did not come into software through code — he came through process. After two years
-     in US healthcare revenue cycle operations, where accuracy and deadlines decide whether
-     a claim is paid, he moved into technology management and applied the same discipline
-     to software delivery.</p>
-  <p>His work covers weekly delivery planning, release and QA oversight, management
-     reporting, and client pilot onboarding. The team builds internal business platforms
-     used across the organisation — communication, performance and KPI management, and
-     AI-assisted productivity tools.</p>
-
-  <h2 id="approach">How he works</h2>
-
-  <div class="prin">
-    <h3>Process over memory</h3>
-    <p>Nothing important should depend on someone remembering. Weekly work allocation,
-       bug reports in a fixed format, the same release checklist every time — written
-       down, in the same place, every week.</p>
-  </div>
-  <div class="prin">
-    <h3>Define done before starting</h3>
-    <p>If "done" is decided during a release, it gets decided by whoever is most tired.
-       Agreed in advance, it is a standard rather than a negotiation.</p>
-  </div>
-  <div class="prin">
-    <h3>Review decisions, not only output</h3>
-    <p>Understanding why an approach was chosen is worth more than checking the result
-       once. The first helps today; the second compounds.</p>
-  </div>
-  <div class="prin">
-    <h3>Make the work visible</h3>
-    <p>One shared list with named owners, not three separate plans. When testing runs
-       late, everyone downstream can see it without asking.</p>
+  <div class="stats rv">
+    <div class="stat"><b>23</b><span>People led across development, QA and marketing</span></div>
+    <div class="stat"><b>3</b><span>Functions coordinated under one release plan</span></div>
+    <div class="stat"><b>2+</b><span>Years in US healthcare revenue cycle operations</span></div>
   </div>
 
-  <h2 id="experience">Experience</h2>
+  <h2 id="about" class="rv">About</h2>
+  <div class="rv">
+    <p class="lead"><strong>Dishant Barot</strong> is a Manager at <strong>GT Solution</strong> in
+       Surat, India, leading a cross-functional team of 23 across software development,
+       quality assurance and marketing.</p>
+    <p>He did not come into software through code — he came through process. After two years
+       in US healthcare revenue cycle operations, where accuracy and deadlines decide whether
+       a claim is paid, he moved into technology management and applied the same discipline
+       to software delivery.</p>
+    <p>His work covers weekly delivery planning, release and QA oversight, management
+       reporting, and client pilot onboarding. The team builds internal business platforms
+       used across the organisation — communication, performance and KPI management, and
+       AI-assisted productivity tools.</p>
+  </div>
 
-  <div class="row">
-    <div class="when">Sep 2026 —<br />Present</div>
-    <div class="what">
+  <h2 id="approach" class="rv">How he works</h2>
+  <div class="cards rv">
+    <div class="card">
+      <span class="num">01</span>
+      <h3>Process over memory</h3>
+      <p>Nothing important should depend on someone remembering. Weekly work allocation,
+         bug reports in a fixed format, the same release checklist every time.</p>
+    </div>
+    <div class="card">
+      <span class="num">02</span>
+      <h3>Define done before starting</h3>
+      <p>If "done" is decided during a release, it gets decided by whoever is most tired.
+         Agreed in advance, it is a standard rather than a negotiation.</p>
+    </div>
+    <div class="card">
+      <span class="num">03</span>
+      <h3>Review decisions, not only output</h3>
+      <p>Understanding why an approach was chosen is worth more than checking the result
+         once. The first helps today; the second compounds.</p>
+    </div>
+    <div class="card">
+      <span class="num">04</span>
+      <h3>Make the work visible</h3>
+      <p>One shared list with named owners, not three separate plans. When testing runs
+         late, everyone downstream can see it without asking.</p>
+    </div>
+  </div>
+
+  <h2 id="experience" class="rv">Experience</h2>
+  <div class="tl rv">
+    <div class="item">
+      <p class="when">Sep 2026 — Present</p>
       <h3>Manager</h3>
       <p class="org">GT Solution · Surat, India</p>
-      <p>Leads a 23-member team of developers, QA testers and marketing staff.
+      <p class="d">Leads a 23-member team of developers, QA testers and marketing staff.
          Owns weekly planning, release readiness, testing oversight and management
          reporting, and coordinates pilot onboarding with prospective clients.</p>
     </div>
-  </div>
-
-  <div class="row">
-    <div class="when">Jun 2025 —<br />Sep 2026</div>
-    <div class="what">
+    <div class="item">
+      <p class="when">Jun 2025 — Sep 2026</p>
       <h3>Medical Biller</h3>
       <p class="org">Ai Practice Management LLC · Ahmedabad, India</p>
-      <p>End-to-end medical billing for US healthcare providers in a compliance-driven,
+      <p class="d">End-to-end medical billing for US healthcare providers in a compliance-driven,
          deadline-bound environment. Claim submission, denial tracking and resolution.</p>
     </div>
-  </div>
-
-  <div class="row">
-    <div class="when">Feb 2024 —<br />May 2025</div>
-    <div class="what">
+    <div class="item">
+      <p class="when">Feb 2024 — May 2025</p>
       <h3>Medical Billing Specialist</h3>
       <p class="org">Confiance Business Solutions Inc · Ahmedabad, India</p>
-      <p>First role in US healthcare revenue cycle management. Claim preparation,
+      <p class="d">First role in US healthcare revenue cycle management. Claim preparation,
          insurance verification and resolution of billing discrepancies.</p>
     </div>
   </div>
 
-  <h2>Education</h2>
-  <div class="row">
-    <div class="when">2019 — 2022</div>
-    <div class="what">
+  <h2 class="rv">Education</h2>
+  <div class="tl rv">
+    <div class="item">
+      <p class="when">2019 — 2022</p>
       <h3>Commerce</h3>
       <p class="org">Veer Narmad South Gujarat University, Surat</p>
     </div>
   </div>
 
-  <h2>Focus areas</h2>
-  <div class="tags">
+  <h2 class="rv">Focus areas</h2>
+  <div class="tags rv">
     <span>Team Leadership</span><span>Delivery Management</span>
     <span>Process Improvement</span><span>Quality Assurance</span>
     <span>Release Management</span><span>Business Analysis</span>
@@ -323,13 +406,15 @@
     <span>KPI &amp; Performance Management</span><span>Revenue Cycle Management</span>
   </div>
 
-  <h2 id="contact">Contact</h2>
-  <p>Open to connecting with people building product, QA and delivery teams.</p>
-  <div class="links">
-    <a href="mailto:dishantbarot3007@gmail.com">Email</a>
-    <a href="https://www.linkedin.com/in/dishantbarotGT" rel="me">LinkedIn</a>
-    <a href="https://github.com/DishantXP" rel="me">GitHub</a>
-    <a href="https://gtsolution.net/" rel="me">GT Solution</a>
+  <h2 id="contact" class="rv">Contact</h2>
+  <div class="rv">
+    <p>Open to connecting with people building product, QA and delivery teams.</p>
+    <div class="links">
+      <a href="mailto:dishantbarot3007@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/dishantbarotGT" rel="me">LinkedIn</a>
+      <a href="https://github.com/DishantXP" rel="me">GitHub</a>
+      <a href="https://gtsolution.net/" rel="me">GT Solution</a>
+    </div>
   </div>
 
 </main>
@@ -346,22 +431,53 @@
   var root = document.documentElement;
   var btn  = document.getElementById('theme');
   var KEY  = 'theme';
-
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-
-  function current() {
-    var set = root.getAttribute('data-theme');
-    if (set) return set;
+  function current(){
+    var s = root.getAttribute('data-theme');
+    if (s) return s;
     return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   }
-
-  btn.addEventListener('click', function () {
+  btn.addEventListener('click', function(){
     var next = current() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem(KEY, next); } catch (e) {}
   });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items  = [].slice.call(document.querySelectorAll('.rv'));
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  var bar = document.getElementById('bar');
+  var jumps = [].slice.call(document.querySelectorAll('.jump'));
+  var targets = jumps.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var ticking = false;
+
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    var best = -1;
+    targets.forEach(function(t, i){
+      if (t && t.getBoundingClientRect().top <= 140) best = i;
+    });
+    jumps.forEach(function(a, i){ a.classList.toggle('on', i === best); });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking){ ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
 })();
 </script>
 
