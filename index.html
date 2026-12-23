@@ -358,6 +358,24 @@ footer{
 .shift{transform:translateY(20px); transition:transform .8s cubic-bezier(.22,.8,.3,1)}
 .shift.in{transform:none}
 
+.after{margin:22px 0 0; color:var(--muted); font-size:15px; max-width:60ch}
+.after a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line);
+  padding-bottom:2px; transition:border-color .3s}
+.after a:hover{border-color:var(--accent); color:var(--accent)}
+
+@media print{
+  .sheet,nav,.strip,.eyebrow,.portrait{display:none !important}
+  body{background:#fff; color:#000; font-size:11pt}
+  .wrap{max-width:none; padding:0}
+  section{padding:14pt 0; break-inside:avoid}
+  .band{grid-template-columns:1fr}
+  .rail{display:flex; gap:10px; padding:0 0 8pt}
+  h1{font-size:30pt} h2{font-size:15pt}
+  .rules{grid-template-columns:1fr 1fr; background:none}
+  .rule{border:1px solid #ccc}
+  a{text-decoration:none; color:#000}
+}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .track{animation:none}
@@ -378,6 +396,8 @@ footer{
     <a class="jump" href="#about">About</a>
     <a class="jump" href="#method">Method</a>
     <a class="jump" href="#work">Work</a>
+    <a class="jump" href="checklists.html">Checklists</a>
+    <a class="jump" href="cv.html">CV</a>
     <a class="jump" href="#contact">Contact</a>
     <button id="theme" type="button" aria-label="Switch colour theme">◐</button>
   </div>
@@ -460,6 +480,9 @@ footer{
              runs late, everyone downstream can see it without asking.</p>
         </div>
       </div>
+      <p class="after">These rules come from four lists the team runs on — release
+         readiness, weekly planning, bug reports and definition of done.
+         <a href="checklists.html">Read the checklists <span aria-hidden="true">&#8594;</span></a></p>
     </div>
   </section>
 
@@ -531,6 +554,7 @@ footer{
         <a href="https://www.linkedin.com/in/dishantbarotGT" rel="me"><span class="k">LinkedIn</span><span class="v">in/dishantbarotGT</span></a>
         <a href="https://github.com/DishantXP" rel="me"><span class="k">GitHub</span><span class="v">DishantXP</span></a>
         <a href="https://gtsolution.net/" rel="me"><span class="k">Company</span><span class="v">gtsolution.net</span></a>
+        <a href="cv.html"><span class="k">CV</span><span class="v">Full curriculum vitae</span></a>
       </div>
     </div>
   </section>

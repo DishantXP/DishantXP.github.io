@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Delivery checklists — Dishant Barot</title>
+<meta name="description" content="Four checklists a 23-person team runs on: release readiness, weekly planning, bug reports and definition of done. Copy them and adapt." />
+<link rel="canonical" href="https://dishantxp.github.io/checklists.html" />
+<meta name="author" content="Dishant Barot" />
+<meta name="theme-color" content="#f6f7f5" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0b0e11" media="(prefers-color-scheme: dark)" />
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Delivery checklists — Dishant Barot" />
+<meta property="og:description" content="Four checklists a 23-person team runs on: release readiness, weekly planning, bug reports and definition of done." />
+<meta property="og:url" content="https://dishantxp.github.io/checklists.html" />
+<meta property="og:image" content="https://dishantxp.github.io/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;450;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Delivery checklists",
+  "description": "Four checklists a 23-person software team runs on: release readiness, weekly planning, bug reports and definition of done.",
+  "url": "https://dishantxp.github.io/checklists.html",
+  "author": { "@type": "Person", "name": "Dishant Barot", "@id": "https://dishantxp.github.io/#person" },
+  "publisher": { "@type": "Person", "name": "Dishant Barot" },
+  "inLanguage": "en",
+  "datePublished": "2026-12-23"
+}
+</script>
+
+<style>
+:root{
+  color-scheme: light;
+  --paper:#f6f7f5; --surface:#ffffff; --ink:#14181b; --muted:#5e6872;
+  --line:#dde1de; --accent:#1a4fd6;
+  --display:"Instrument Serif", Georgia, serif;
+  --body:"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --pad:clamp(20px, 5vw, 56px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#0b0e11; --surface:#121619; --ink:#e8ecef; --muted:#8b959e;
+    --line:#242a2f; --accent:#7ba3ff;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0b0e11; --surface:#121619; --ink:#e8ecef; --muted:#8b959e;
+  --line:#242a2f; --accent:#7ba3ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:88px}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body);
+     font-size:16.5px; line-height:1.62; -webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+.sheet{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(130% 80% at 70% 0%, #000 0%, transparent 70%);
+  mask-image:radial-gradient(130% 80% at 70% 0%, #000 0%, transparent 70%);}
+
+.skip{position:absolute; left:-9999px; background:var(--accent); color:#fff; padding:10px 16px; z-index:100}
+.skip:focus{left:0; top:0}
+
+nav{position:sticky; top:0; z-index:50; border-bottom:1px solid var(--line);
+  background:color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter:saturate(170%) blur(12px)}
+.nav-in{max-width:880px; margin:0 auto; padding:15px var(--pad);
+  display:flex; align-items:baseline; gap:26px}
+.brand{font-family:var(--display); font-size:21px; text-decoration:none; margin-right:auto}
+.brand i{font-style:italic; color:var(--accent)}
+.jump{font-family:var(--mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--muted); text-decoration:none; padding-bottom:3px; position:relative; transition:color .25s}
+.jump::after{content:""; position:absolute; left:0; bottom:0; height:1px; width:0;
+  background:var(--accent); transition:width .32s cubic-bezier(.22,.8,.3,1)}
+.jump:hover{color:var(--ink)} .jump:hover::after{width:100%}
+#theme{align-self:center; width:32px; height:32px; flex:none; cursor:pointer; background:transparent;
+  border:1px solid var(--line); color:var(--muted); font-family:var(--mono); font-size:12px;
+  display:grid; place-items:center; transition:.25s}
+#theme:hover{color:var(--ink); border-color:var(--accent)}
+
+.wrap{max-width:880px; margin:0 auto; padding:0 var(--pad) 110px}
+.head{padding:clamp(52px,9vw,92px) 0 46px}
+.eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted); margin:0 0 22px; display:flex; align-items:center; gap:10px}
+.eyebrow::after{content:""; flex:1; height:1px; background:var(--line); max-width:200px}
+h1{font-family:var(--display); font-weight:400; font-size:clamp(42px,8vw,76px);
+  line-height:1; letter-spacing:-.025em; margin:0 0 22px; text-wrap:balance}
+h1 i{font-style:italic; color:var(--accent)}
+.intro{max-width:62ch}
+.intro p{margin:0 0 16px}
+.intro p:first-of-type{font-size:18.5px}
+
+h2{font-family:var(--display); font-weight:400; font-size:clamp(26px,4vw,34px);
+  letter-spacing:-.015em; margin:0 0 6px; text-wrap:balance}
+.note{color:var(--muted); font-size:15px; margin:0 0 20px; max-width:60ch}
+
+section{padding:52px 0; border-top:1px solid var(--line)}
+.shead{display:flex; align-items:baseline; gap:14px; margin-bottom:4px}
+.snum{font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; color:var(--accent); flex:none}
+
+.sheetbox{border:1px solid var(--line); background:var(--surface)}
+.sheetbox header{display:flex; align-items:center; gap:12px; padding:13px 18px;
+  border-bottom:1px solid var(--line)}
+.sheetbox header h3{margin:0; font-family:var(--mono); font-size:11.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted); font-weight:500}
+.copy{margin-left:auto; font-family:var(--mono); font-size:11px; letter-spacing:.08em;
+  text-transform:uppercase; background:transparent; border:1px solid var(--line);
+  color:var(--muted); padding:6px 11px; cursor:pointer; transition:.25s}
+.copy:hover{color:var(--ink); border-color:var(--accent)}
+.copy[data-done]{color:var(--accent); border-color:var(--accent)}
+.sheetbox ul{list-style:none; margin:0; padding:14px 18px 18px}
+.sheetbox li{display:flex; gap:12px; padding:7px 0; font-size:15.5px; line-height:1.55;
+  border-bottom:1px solid transparent}
+.sheetbox li::before{content:""; flex:none; width:13px; height:13px; margin-top:5px;
+  border:1.5px solid var(--muted); opacity:.75}
+.sheetbox li em{font-style:normal; color:var(--muted); display:block; font-size:14px; margin-top:2px}
+.sheetbox .grp{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); padding:16px 0 5px; border:0}
+.sheetbox .grp::before{display:none}
+.sheetbox li:first-child.grp{padding-top:2px}
+
+.end{border-top:1px solid var(--line); margin-top:52px; padding-top:34px}
+.end p{max-width:62ch; color:var(--muted)}
+.back{display:inline-flex; align-items:center; gap:11px; text-decoration:none; font-size:16px;
+  border-bottom:1px solid var(--line); padding-bottom:7px; transition:border-color .3s, gap .3s}
+.back:hover{border-color:var(--accent); gap:17px}
+footer{padding-top:28px; border-top:1px solid var(--line); margin-top:56px;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--muted); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition-duration:.01ms !important} }
+
+@media print{
+  .sheet,nav,.copy,.end,.eyebrow{display:none !important}
+  body{background:#fff; color:#000; font-size:11pt}
+  .wrap{max-width:none; padding:0}
+  section{padding:14pt 0; break-inside:avoid; border-top:1px solid #ccc}
+  .sheetbox{border-color:#ccc; break-inside:avoid}
+  h1{font-size:28pt} h2{font-size:15pt}
+  a{text-decoration:none; color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="sheet" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="index.html">Dishant <i>Barot</i></a>
+    <a class="jump" href="index.html">Profile</a>
+    <a class="jump" href="cv.html">CV</a>
+    <button id="theme" type="button" aria-label="Switch colour theme">◐</button>
+  </div>
+</nav>
+
+<div class="wrap">
+<main id="main">
+
+  <div class="head">
+    <p class="eyebrow">Working notes · Delivery</p>
+    <h1>Four checklists a team of 23 <i>runs on</i>.</h1>
+    <div class="intro">
+      <p>Most delivery problems I have seen were not skill problems. They were memory
+         problems — something true was known by one person, on one day, and nobody
+         wrote it down.</p>
+      <p>These are the four lists my team uses. They are deliberately boring. The value
+         is not in any single line; it is that the same list runs every time, including
+         the weeks when nothing goes wrong.</p>
+      <p>Copy them. Delete half. Keep what survives contact with your own team.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="shead"><span class="snum">01</span><h2>Release readiness</h2></div>
+    <p class="note">Run top to bottom before anything ships. If a line cannot be ticked,
+       that is the conversation — not whether to skip the line.</p>
+
+    <div class="sheetbox">
+      <header>
+        <h3>Release checklist</h3>
+        <button class="copy" type="button" data-copy="c1">Copy</button>
+      </header>
+      <ul id="c1">
+        <li class="grp">Before the release</li>
+        <li>Scope is frozen. Nothing new is added after this point.</li>
+        <li>Every item in the release has a named owner.<em>Not a team. A person.</em></li>
+        <li>Every fix has been re-tested by someone other than whoever fixed it.</li>
+        <li>Known issues are written down and accepted, not quietly carried.</li>
+        <li>A rollback plan exists and someone owns pressing the button.</li>
+        <li>Release notes are drafted in plain language.</li>
+        <li>Support and marketing know what changes and when.</li>
+
+        <li class="grp">On the day</li>
+        <li>A snapshot or backup is taken before anything is deployed.</li>
+        <li>Deployment happens while someone is awake to watch it.<em>Not last thing on a Friday.</em></li>
+        <li>Smoke-test the critical paths only, not everything.</li>
+        <li>Confirm the change is live for a real user, not just on the server.</li>
+        <li>Announce it in the same place, every time.</li>
+
+        <li class="grp">After</li>
+        <li>Watch errors and support volume for an agreed window.</li>
+        <li>Close the tickets that actually shipped.</li>
+        <li>Write down what broke and why, while it is still fresh.</li>
+        <li>Fifteen-minute review: one thing to keep, one thing to change.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="snum">02</span><h2>Weekly planning</h2></div>
+    <p class="note">Five prompts. Everyone writes their answers before the meeting, so the
+       meeting is only for what the writing raised.</p>
+
+    <div class="sheetbox">
+      <header>
+        <h3>Weekly planning template</h3>
+        <button class="copy" type="button" data-copy="c2">Copy</button>
+      </header>
+      <ul id="c2">
+        <li>What shipped last week.<em>Shipped, not worked on.</em></li>
+        <li>What slipped, and the actual reason.<em>"Took longer" is not a reason.</em></li>
+        <li>The one thing each person must finish this week.</li>
+        <li>What could stop it.<em>Ask this instead of "any blockers?" — it gets a real answer.</em></li>
+        <li>Decisions needed: from whom, by when.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="snum">03</span><h2>Bug reports</h2></div>
+    <p class="note">An unstructured bug report costs the developer more time than it saved
+       the tester. Fixing the format removed a surprising amount of back-and-forth.</p>
+
+    <div class="sheetbox">
+      <header>
+        <h3>Bug report format</h3>
+        <button class="copy" type="button" data-copy="c3">Copy</button>
+      </header>
+      <ul id="c3">
+        <li>Title: what is broken, in the words a user would use.</li>
+        <li>Steps to reproduce, numbered, starting from a known state.</li>
+        <li>Expected result.</li>
+        <li>Actual result.</li>
+        <li>Environment: build, device, browser, account type.</li>
+        <li>Who it affects and how badly.<em>Severity is about impact, not annoyance.</em></li>
+        <li>Evidence: screenshot, recording or log.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="snum">04</span><h2>Definition of done</h2></div>
+    <p class="note">Agreed before work starts. Decided during a release, "done" gets decided
+       by whoever is most tired.</p>
+
+    <div class="sheetbox">
+      <header>
+        <h3>Definition of done</h3>
+        <button class="copy" type="button" data-copy="c4">Copy</button>
+      </header>
+      <ul id="c4">
+        <li>It works for the case it was written for.</li>
+        <li>Someone who did not build it has tested it.</li>
+        <li>Edge cases are listed, and each is either handled or deliberately deferred.</li>
+        <li>It is written down where the next person will look.</li>
+        <li>Nothing about it exists only in one person's head.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="end">
+    <p>If you use these and something breaks that the list should have caught, I would
+       genuinely like to know — that is a missing line, and missing lines are the only
+       way these improve.</p>
+    <a class="back" href="index.html">Back to profile <span aria-hidden="true">&#8594;</span></a>
+  </div>
+
+</main>
+
+  <footer>
+    <span>Dishant Barot — Manager, GT Solution</span>
+    <span>Surat, India</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme'), KEY = 'theme';
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  function current(){
+    var s = root.getAttribute('data-theme');
+    if (s) return s;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  btn.addEventListener('click', function(){
+    var n = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem(KEY, n); } catch (e) {}
+  });
+
+  function plain(listId){
+    var ul = document.getElementById(listId), out = [];
+    [].forEach.call(ul.children, function (li) {
+      var note = li.querySelector('em');
+      var txt = li.textContent;
+      if (note) txt = txt.replace(note.textContent, '').trim();
+      if (li.classList.contains('grp')) out.push('', txt.toUpperCase());
+      else out.push('[ ] ' + txt.trim());
+    });
+    return out.join('\n').trim();
+  }
+
+  [].forEach.call(document.querySelectorAll('.copy'), function (b) {
+    b.addEventListener('click', function () {
+      var text = plain(b.getAttribute('data-copy'));
+      var done = function () {
+        b.textContent = 'Copied';
+        b.setAttribute('data-done', '1');
+        setTimeout(function () { b.textContent = 'Copy'; b.removeAttribute('data-done'); }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
