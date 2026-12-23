@@ -68,8 +68,45 @@
       "inLanguage": "en",
       "about": { "@id": "https://dishantxp.github.io/#person" },
       "publisher": { "@id": "https://dishantxp.github.io/#person" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dishantxp.github.io/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does a manager at GT Solution actually do?",
+          "acceptedAnswer": { "@type": "Answer", "text": "I run delivery for a team of 23 - developers, QA testers and marketing staff. In practice that means allocating the week's work, sitting across testing cycles and bug triage, signing off releases, and reporting progress to leadership. I am the person who decides whether something is ready to ship." }
+        },
+        {
+          "@type": "Question",
+          "name": "You came from medical billing. How does that transfer to software?",
+          "acceptedAnswer": { "@type": "Answer", "text": "US healthcare billing is a deadline business where one wrong field means a denied claim and a provider who does not get paid. You learn to check before you submit, to write down what you did, and to treat a rejection as a gap in the process rather than bad luck. Release management is the same job with different inputs." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you write code?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. I read enough to follow a bug report and ask the right question, but I do not ship code. My work is making sure the people who do have a clear brief, an agreed definition of done, and nothing sitting in their way." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does your team build?",
+          "acceptedAnswer": { "@type": "Answer", "text": "GT Solution is a Surat software firm of around 30 people. The company builds custom software, web and mobile applications, cloud and QA work for clients, and Transport - a Windows suite that runs an Indian transport office end to end, from booking through dispatch, delivery and invoicing. My own work is the delivery side of it: planning the week, running testing cycles, and deciding whether a release is ready. Some of what we build is internal to the business rather than sold, so I write about how we deliver rather than about the products themselves." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you plan a week for 23 people?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Every week each person leaves the planning with a written list of what they own. Nothing lives only in a conversation. At the end of the week we compare what was planned against what actually shipped, and the gap becomes the first item next time. It is unglamorous, and it is the reason the work stays predictable." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are you looking for a new role?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. I am at GT Solution and that is where my work is. This site exists so people can see what I do and how I work. I am always happy to talk to anyone building product, QA or delivery teams." }
+        }
+      ]
     }
   ]
+
 }
 </script>
 
@@ -341,6 +378,55 @@ h1 i{font-style:italic; color:var(--accent)}
 }
 .links a:hover::after{transform:translateX(6px); color:var(--accent)}
 
+/* ---------- 05 Questions ---------- */
+.faq{border-top:1px solid var(--line); margin-top:4px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  cursor:pointer; padding:19px 4px; font-size:17px; font-weight:500;
+  list-style:none; display:flex; justify-content:space-between; gap:20px;
+  align-items:baseline; transition:padding-left .35s cubic-bezier(.22,.8,.3,1);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{padding-left:12px}
+.faq summary::after{
+  content:"+"; font-family:var(--mono); font-size:17px; color:var(--muted);
+  margin-left:auto; flex:none; transition:color .3s;
+}
+.faq details[open] summary::after{content:"\2013"; color:var(--accent)}
+.faq .a{margin:0 0 21px; padding:0 4px; color:var(--muted);
+  font-size:16px; line-height:1.68; max-width:62ch}
+
+/* ---------- 06 Contact: form ---------- */
+.form{display:grid; gap:15px; margin-top:38px; max-width:580px}
+.f2{display:grid; grid-template-columns:1fr 1fr; gap:15px}
+@media (max-width:560px){ .f2{grid-template-columns:1fr} }
+.field label{
+  display:block; margin-bottom:7px; font-family:var(--mono); font-size:11px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+}
+.field input,.field textarea{
+  width:100%; background:var(--surface); border:1px solid var(--line);
+  color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.5;
+  padding:12px 14px; border-radius:0; transition:border-color .25s;
+}
+.field textarea{resize:vertical; min-height:124px}
+.field input:focus,.field textarea:focus{border-color:var(--accent); outline:none}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted); opacity:.65}
+.send{
+  justify-self:start; font-family:var(--mono); font-size:11.5px; letter-spacing:.09em;
+  text-transform:uppercase; background:var(--accent); border:1px solid var(--accent);
+  color:#fff; padding:13px 26px; cursor:pointer; transition:filter .25s, opacity .25s;
+}
+.send:hover:not(:disabled){filter:brightness(1.12)}
+.send:disabled{opacity:.55; cursor:default}
+.fstatus{margin:0; font-size:15px; line-height:1.6; min-height:1px}
+.fstatus.ok{color:var(--accent)}
+.fstatus.bad{color:#c0392b}
+:root[data-theme="dark"] .fstatus.bad{color:#ff8a7a}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .fstatus.bad{color:#ff8a7a} }
+.hp{position:absolute !important; left:-9999px; opacity:0; height:0; width:0}
+
+
 footer{
   padding-top:30px; border-top:1px solid var(--line); margin-top:66px;
   display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
@@ -396,6 +482,7 @@ footer{
     <a class="jump" href="#about">About</a>
     <a class="jump" href="#method">Method</a>
     <a class="jump" href="#work">Work</a>
+    <a class="jump" href="#faq">FAQ</a>
     <a class="jump" href="checklists.html">Checklists</a>
     <a class="jump" href="cv.html">CV</a>
     <a class="jump" href="#contact">Contact</a>
@@ -545,8 +632,67 @@ footer{
     </div>
   </section>
 
+  <section id="faq" class="band shift">
+    <div class="rail"><b>05</b> Questions</div>
+    <div>
+      <h2>The things people actually ask.</h2>
+      <div class="faq">
+
+        <details open>
+          <summary>What does a manager at GT Solution actually do?</summary>
+          <p class="a">I run delivery for a team of 23 &mdash; developers, QA testers and
+             marketing staff. In practice that means allocating the week&rsquo;s work, sitting
+             across testing cycles and bug triage, signing off releases, and reporting progress
+             to leadership. I am the person who decides whether something is ready to ship.</p>
+        </details>
+
+        <details>
+          <summary>You came from medical billing. How does that transfer to software?</summary>
+          <p class="a">US healthcare billing is a deadline business where one wrong field means a
+             denied claim and a provider who does not get paid. You learn to check before you
+             submit, to write down what you did, and to treat a rejection as a gap in the process
+             rather than bad luck. Release management is the same job with different inputs.</p>
+        </details>
+
+        <details>
+          <summary>Do you write code?</summary>
+          <p class="a">No. I read enough to follow a bug report and ask the right question, but I
+             do not ship code. My work is making sure the people who do have a clear brief, an
+             agreed definition of done, and nothing sitting in their way.</p>
+        </details>
+
+        <details>
+          <summary>What does your team build?</summary>
+          <p class="a">GT Solution is a Surat software firm of around 30 people. The company builds
+             custom software, web and mobile applications, cloud and QA work for clients, and
+             Transport &mdash; a Windows suite that runs an Indian transport office end to end,
+             from booking through dispatch, delivery and invoicing. My own work is the delivery
+             side of it: planning the week, running testing cycles, and deciding whether a release
+             is ready. Some of what we build is internal to the business rather than sold, so I
+             write about how we deliver rather than about the products themselves.</p>
+        </details>
+
+        <details>
+          <summary>How do you plan a week for 23 people?</summary>
+          <p class="a">Every week each person leaves the planning with a written list of what they
+             own. Nothing lives only in a conversation. At the end of the week we compare what was
+             planned against what actually shipped, and the gap becomes the first item next time.
+             It is unglamorous, and it is the reason the work stays predictable.</p>
+        </details>
+
+        <details>
+          <summary>Are you looking for a new role?</summary>
+          <p class="a">No. I am at GT Solution and that is where my work is. This site exists so
+             people can see what I do and how I work. I am always happy to talk to anyone building
+             product, QA or delivery teams.</p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
   <section id="contact" class="band shift">
-    <div class="rail"><b>05</b> Contact</div>
+    <div class="rail"><b>06</b> Contact</div>
     <div class="prose">
       <h2>Open to connecting with people building product, QA and delivery teams.</h2>
       <div class="links">
@@ -556,6 +702,37 @@ footer{
         <a href="https://gtsolution.net/" rel="me"><span class="k">Company</span><span class="v">gtsolution.net</span></a>
         <a href="cv.html"><span class="k">CV</span><span class="v">Full curriculum vitae</span></a>
       </div>
+      <!-- Contact form — Web3Forms, free tier: 250 submissions a month.
+           The access key is public by design: it only routes mail to
+           dishantbarot3007@gmail.com and grants nothing else. -->
+      <form class="form" id="cform" novalidate>
+        <input type="hidden" name="access_key" value="58a6fd31-8508-414c-b6f9-db8aafb4e7a1" />
+        <input type="hidden" name="subject" value="New message from dishantxp.github.io" />
+        <input type="hidden" name="from_name" value="dishantxp.github.io" />
+        <label class="hp" aria-hidden="true">
+          Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+        </label>
+
+        <div class="f2">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Name" />
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" required placeholder="What would you like to talk about?"></textarea>
+        </div>
+
+        <button class="send" type="submit">Send message</button>
+        <p class="fstatus" id="fstatus" role="status" aria-live="polite"></p>
+      </form>
+
     </div>
   </section>
 
@@ -652,6 +829,56 @@ footer{
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
   onScroll();
+
+  /* contact form — posts to Web3Forms without leaving the page */
+  var cform = document.getElementById('cform');
+  if (cform) {
+    var fstatus = document.getElementById('fstatus');
+    var send    = cform.querySelector('.send');
+    var sendTxt = send.textContent;
+
+    function say(msg, bad){
+      fstatus.textContent = msg;
+      fstatus.className = 'fstatus ' + (bad ? 'bad' : 'ok');
+    }
+
+    cform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (cform.elements.botcheck.checked) return;
+
+      var key = cform.elements.access_key.value;
+      if (!key || key.indexOf('WEB3FORMS_ACCESS_KEY') === 0) {
+        say('This form is not connected yet — please email dishantbarot3007@gmail.com directly.', true);
+        return;
+      }
+      if (!cform.checkValidity()) {
+        say('Please fill in your name, a valid email and a message.', true);
+        return;
+      }
+
+      send.disabled = true;
+      send.textContent = 'Sending…';
+      say('');
+
+      fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(cform) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.success) {
+            cform.reset();
+            say('Thank you — your message is in my inbox. I reply within a couple of days.');
+          } else {
+            say('That did not go through. Please email dishantbarot3007@gmail.com instead.', true);
+          }
+        })
+        .catch(function () {
+          say('That did not go through. Please email dishantbarot3007@gmail.com instead.', true);
+        })
+        .then(function () {
+          send.disabled = false;
+          send.textContent = sendTxt;
+        });
+    });
+  }
 })();
 </script>
 

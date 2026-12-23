@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 <title>CV — Dishant Barot, Manager at GT Solution</title>
-<meta name="description" content="Curriculum vitae of Dishant Barot, Manager at GT Solution in Surat, India — delivery management, quality assurance and team leadership." />
+<meta name="description" content="Curriculum vitae of Dishant Barot, Manager at GT Solution in Surat, India — delivery management, release and QA oversight, and team leadership." />
 <link rel="canonical" href="https://dishantxp.github.io/cv.html" />
 <meta name="author" content="Dishant Barot" />
-<meta name="theme-color" content="#f6f7f5" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#e9ebed" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0b0e11" media="(prefers-color-scheme: dark)" />
 
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -23,118 +23,178 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;450;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet" />
 
 <style>
+/* ==================================================================
+   CV — built to the conventions recruiters and ATS software expect.
+
+   Document face is Arial/Helvetica: the most widely recommended
+   resume font, and one every machine already has.
+   Body text is 10.5pt — guides put the usable range at 10–12pt and
+   warn against shrinking below 10pt to force a page break.
+   Margins are 15mm (0.59"), inside the accepted 0.5–0.75" band.
+   Single column, no tables or text boxes, contact details in the
+   body rather than a header, standard section names, reverse
+   chronological. Skills sit above experience, which is the
+   convention for a career changer.
+
+   One type scale, declared once. Every rule reads from it, so no
+   element can drift to a size of its own.
+   ================================================================== */
 :root{
   color-scheme: light;
-  --paper:#f6f7f5; --surface:#ffffff; --ink:#14181b; --muted:#5e6872;
-  --line:#dde1de; --accent:#1a4fd6;
+
+  /* type scale — screen (mirrors the print scale below) */
+  --fs-name:30px; --fs-role:15.5px; --fs-sec:13.5px;
+  --fs-sub:15.5px; --fs-body:14.5px; --fs-meta:13.5px;
+  --lh:1.44;
+
+  /* rhythm */
+  --sp-sec:22px; --sp-sec-b:11px; --sp-block:15px; --sp-li:5px;
+  --col-label:118px;
+
+  /* document ink — fixed in both themes: this is paper */
+  --ink:#000; --soft:#333; --rule:#9a9a9a;
+
+  /* chrome — follows the theme */
+  --desk:#e9ebed; --chrome:#f6f7f5; --c-ink:#14181b; --c-soft:#5e6872;
+  --c-line:#dde1de; --accent:#1a4fd6;
+
+  --doc:Arial, "Helvetica Neue", Helvetica, sans-serif;
   --display:"Instrument Serif", Georgia, serif;
-  --body:"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --pad:clamp(20px, 5vw, 48px);
+  --pad:clamp(16px, 4vw, 40px);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --paper:#0b0e11; --surface:#121619; --ink:#e8ecef; --muted:#8b959e;
-    --line:#242a2f; --accent:#7ba3ff;
+    --desk:#0b0e11; --chrome:#121619; --c-ink:#e8ecef; --c-soft:#8b959e;
+    --c-line:#242a2f; --accent:#7ba3ff;
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --paper:#0b0e11; --surface:#121619; --ink:#e8ecef; --muted:#8b959e;
-  --line:#242a2f; --accent:#7ba3ff;
+  --desk:#0b0e11; --chrome:#121619; --c-ink:#e8ecef; --c-soft:#8b959e;
+  --c-line:#242a2f; --accent:#7ba3ff;
 }
 *{box-sizing:border-box}
-body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body);
-     font-size:15.5px; line-height:1.58; -webkit-font-smoothing:antialiased}
+body{margin:0; background:var(--desk); color:var(--c-ink); font-family:var(--doc);
+     -webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent); outline-offset:3px}
 
-nav{position:sticky; top:0; z-index:50; border-bottom:1px solid var(--line);
-  background:color-mix(in srgb, var(--paper) 86%, transparent);
+/* ---------------- chrome (screen only) ---------------- */
+nav{position:sticky; top:0; z-index:50; border-bottom:1px solid var(--c-line);
+  background:color-mix(in srgb, var(--chrome) 88%, transparent);
   backdrop-filter:saturate(170%) blur(12px)}
-.nav-in{max-width:780px; margin:0 auto; padding:14px var(--pad);
-  display:flex; align-items:baseline; gap:24px}
-.brand{font-family:var(--display); font-size:20px; text-decoration:none; margin-right:auto}
+.nav-in{max-width:900px; margin:0 auto; padding:12px var(--pad);
+  display:flex; align-items:center; gap:20px}
+.brand{font-family:var(--display); font-size:20px; text-decoration:none;
+  margin-right:auto; color:var(--c-ink)}
 .brand i{font-style:italic; color:var(--accent)}
-.jump{font-family:var(--mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase;
-  color:var(--muted); text-decoration:none; transition:color .25s}
-.jump:hover{color:var(--ink)}
-.pbtn{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
-  background:transparent; border:1px solid var(--accent); color:var(--accent);
-  padding:7px 13px; cursor:pointer; transition:.25s; align-self:center}
-.pbtn:hover{background:var(--accent); color:#fff}
+.jump{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--c-soft); text-decoration:none; transition:color .25s}
+.jump:hover{color:var(--c-ink)}
+.pbtn{font-family:var(--mono); font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
+  background:var(--accent); border:1px solid var(--accent); color:#fff;
+  padding:9px 15px; cursor:pointer; transition:filter .25s; white-space:nowrap}
+.pbtn:hover{filter:brightness(1.12)}
 
-.page{max-width:780px; margin:0 auto; padding:clamp(44px,7vw,72px) var(--pad) 96px}
+.strip{max-width:900px; margin:0 auto; padding:18px var(--pad) 0;
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.strip p{margin:0; font-size:12.5px; color:var(--c-soft); line-height:1.6;
+  font-family:var(--mono)}
+.strip b{color:var(--c-ink); font-weight:500}
+.tag{font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  padding:3px 8px; flex:none}
 
-.top{display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap;
-     padding-bottom:26px; border-bottom:2px solid var(--ink)}
-h1{font-family:var(--display); font-weight:400; font-size:clamp(38px,7vw,56px);
-   line-height:1; letter-spacing:-.025em; margin:0 0 8px}
-.title{margin:0; font-size:17px; font-weight:600}
-.place{margin:5px 0 0; color:var(--muted); font-size:14.5px}
-.reach{margin-left:auto; text-align:right; font-family:var(--mono); font-size:12px;
-       line-height:2; color:var(--muted)}
-.reach a{text-decoration:none; border-bottom:1px solid var(--line)}
-.reach a:hover{border-color:var(--accent); color:var(--accent)}
-@media (max-width:620px){ .reach{margin:14px 0 0; text-align:left} }
+/* ---------------- the sheet ---------------- */
+.wrap{padding:22px var(--pad) 80px; display:flex; justify-content:center}
+.page{
+  width:100%; max-width:800px;
+  background:#fff; color:var(--ink);
+  padding:clamp(28px, 5.6vw, 54px) clamp(24px, 5.4vw, 54px);
+  border:1px solid rgba(16,20,24,.07);
+  box-shadow:0 1px 2px rgba(16,20,24,.07), 0 14px 38px -12px rgba(16,20,24,.22);
+  font-size:var(--fs-body); line-height:var(--lh);
+}
 
-h2{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
-   color:var(--muted); font-weight:500; margin:38px 0 14px;
-   display:flex; align-items:center; gap:12px}
-h2::after{content:""; flex:1; height:1px; background:var(--line)}
+/* ---------------- masthead ---------------- */
+.top{padding-bottom:11px; border-bottom:2px solid var(--ink)}
+h1{margin:0 0 3px; font-size:var(--fs-name); font-weight:700;
+   letter-spacing:-.012em; line-height:1.08; color:var(--ink)}
+.role{margin:0; font-size:var(--fs-role); font-weight:400; color:var(--soft)}
+.meta{margin:9px 0 0; font-size:var(--fs-meta); line-height:1.45; color:var(--soft)}
+.meta a{text-decoration:none; color:var(--ink);
+  border-bottom:1px solid transparent; transition:border-color .22s}
+.meta a:hover{border-color:var(--accent); color:var(--accent)}
+.meta i{font-style:normal; color:var(--rule); padding:0 6px}
 
-.summary{max-width:66ch}
-.summary p{margin:0 0 12px}
+/* ---------------- sections ---------------- */
+h2{margin:var(--sp-sec) 0 var(--sp-sec-b); font-size:var(--fs-sec); font-weight:700;
+   letter-spacing:.045em; text-transform:uppercase; color:var(--ink);
+   padding-bottom:5px; border-bottom:1px solid var(--ink)}
+p{margin:0; font-size:var(--fs-body); line-height:var(--lh); color:var(--ink)}
 
-.job{display:grid; grid-template-columns:142px minmax(0,1fr); gap:0 26px; padding:0 0 24px}
+/* label + value rows — one pattern, used by skills and languages */
+.rows{display:grid; gap:var(--sp-li)}
+.rows > p{display:grid; grid-template-columns:var(--col-label) 1fr; gap:12px;
+  align-items:baseline}
+.rows b{font-weight:700; font-size:var(--fs-meta); color:var(--ink)}
+.sep{color:var(--rule); padding:0 2px}
+
+/* entries — one pattern, used by experience and education */
+.job{padding-bottom:var(--sp-block)}
 .job:last-child{padding-bottom:0}
-.job .when{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em;
-  text-transform:uppercase; color:var(--muted); padding-top:4px}
-.job h3{margin:0 0 2px; font-size:16.5px; font-weight:600; letter-spacing:-.01em}
-.job .org{margin:0 0 9px; color:var(--muted); font-size:14.5px}
-.job ul{margin:0; padding:0; list-style:none}
-.job li{position:relative; padding-left:16px; margin-bottom:6px; font-size:15px; max-width:62ch}
-.job li::before{content:""; position:absolute; left:0; top:9px; width:5px; height:1.5px;
-  background:var(--accent)}
-.job p.d{margin:0; font-size:15px; color:var(--muted); max-width:62ch}
-@media (max-width:620px){ .job{grid-template-columns:1fr; gap:4px} .job .when{padding:0 0 4px} }
+.jhead{display:flex; justify-content:space-between; align-items:baseline;
+  gap:16px; flex-wrap:wrap}
+.job h3{margin:0; font-size:var(--fs-sub); font-weight:700; color:var(--ink)}
+.when{font-size:var(--fs-meta); font-weight:400; color:var(--soft); flex:none;
+  font-variant-numeric:tabular-nums}
+.org{margin:1px 0 6px; font-size:var(--fs-meta); color:var(--soft)}
+.job ul{margin:0; padding-left:17px; list-style:disc}
+.job li{margin-bottom:var(--sp-li); font-size:var(--fs-body); line-height:var(--lh);
+  padding-left:2px}
+.job li:last-child{margin-bottom:0}
+.job li::marker{color:var(--ink)}
 
-.cols{display:grid; grid-template-columns:1fr 1fr; gap:22px 36px}
-@media (max-width:620px){ .cols{grid-template-columns:1fr} }
-.skills{display:flex; flex-wrap:wrap; gap:7px}
-.skills span{font-family:var(--mono); font-size:11.5px; letter-spacing:.04em;
-  color:var(--muted); border:1px solid var(--line); padding:5px 10px}
-.langs{margin:0; padding:0; list-style:none; font-size:15px}
-.langs li{display:flex; justify-content:space-between; gap:14px; padding:5px 0;
-  border-bottom:1px solid var(--line); max-width:34ch}
-.langs li:last-child{border-bottom:0}
-.langs em{font-style:normal; color:var(--muted); font-family:var(--mono); font-size:11.5px}
-
-footer{margin-top:52px; padding-top:22px; border-top:1px solid var(--line);
-  font-family:var(--mono); font-size:11px; letter-spacing:.05em; text-transform:uppercase;
-  color:var(--muted); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
-
+@media (max-width:620px){
+  .rows > p{grid-template-columns:1fr; gap:2px}
+}
 @media (prefers-reduced-motion: reduce){ *{transition-duration:.01ms !important} }
 
+/* ==================================================================
+   PRINT — the same scale restated in points.
+   ================================================================== */
 @media print{
-  @page{ margin:14mm }
-  nav{display:none !important}
-  body{background:#fff; color:#000; font-size:10.5pt; line-height:1.45}
-  .page{max-width:none; padding:0}
-  .top{border-bottom:1.5pt solid #000; padding-bottom:10pt}
-  h1{font-size:26pt} .title{font-size:12pt} .place,.reach{color:#444}
-  h2{margin:18pt 0 7pt; color:#444; font-size:8.5pt}
-  h2::after{background:#ccc}
-  .job{padding-bottom:12pt; break-inside:avoid}
-  .job li::before{background:#000}
-  .skills span{border-color:#bbb; color:#333}
-  .langs li{border-color:#ddd}
-  a{text-decoration:none; color:#000}
-  footer{border-color:#ccc; color:#555; margin-top:18pt}
+  @page{ size:A4; margin:15mm }
+
+  :root{
+    --fs-name:22pt; --fs-role:11.5pt; --fs-sec:10pt;
+    --fs-sub:11.5pt; --fs-body:10.5pt; --fs-meta:10pt;
+    --lh:1.42;
+    --sp-sec:10.5pt; --sp-sec-b:5pt; --sp-block:7.5pt; --sp-li:2.4pt;
+    --col-label:84pt;
+  }
+
+  nav,.strip{display:none !important}
+  html,body{background:#fff !important}
+  .wrap{display:block; padding:0}
+  .page{max-width:none; width:auto; padding:0; border:0; box-shadow:none; background:#fff}
+
+  .top{padding-bottom:6pt; border-bottom:1.3pt solid #000}
+  h1{margin:0 0 1.5pt}
+  .meta{margin-top:5pt; line-height:1.4}
+  .meta a{border:0}
+  .meta i{padding:0 4.5pt}
+
+  h2{padding-bottom:2.6pt; border-bottom:.7pt solid #000}
+  .rows > p{gap:8pt}
+  .job ul{padding-left:12pt}
+  .org{margin:.5pt 0 3pt}
+  .job, .rows > p{break-inside:avoid; page-break-inside:avoid}
 }
 </style>
 </head>
@@ -145,134 +205,122 @@ footer{margin-top:52px; padding-top:22px; border-top:1px solid var(--line);
     <a class="brand" href="index.html">Dishant <i>Barot</i></a>
     <a class="jump" href="index.html">Profile</a>
     <a class="jump" href="checklists.html">Checklists</a>
-    <button class="pbtn" type="button" id="print">Save as PDF</button>
+    <button class="pbtn" type="button" id="print">Download PDF</button>
   </div>
 </nav>
 
-<div class="page">
+<div class="strip">
+  <span class="tag">Print setup</span>
+  <p>Save as PDF &middot; Margins: Default &middot; Scale: 100% &middot; Headers and footers: off.
+     What you see below is exactly what prints.</p>
+</div>
 
-  <div class="top">
-    <div>
-      <h1>Dishant Barot</h1>
-      <p class="title">Manager — Delivery, Quality &amp; Team Leadership</p>
-      <p class="place">Surat, Gujarat, India</p>
-    </div>
-    <div class="reach">
-      <a href="mailto:dishantbarot3007@gmail.com">dishantbarot3007@gmail.com</a><br />
-      <a href="https://dishantxp.github.io">dishantxp.github.io</a><br />
-      <a href="https://www.linkedin.com/in/dishantbarotGT">in/dishantbarotGT</a>
-    </div>
+<div class="wrap">
+<main class="page">
+
+  <header class="top">
+    <h1>Dishant Barot</h1>
+    <p class="role">Manager &mdash; Delivery, Quality Assurance &amp; Team Leadership</p>
+  </header>
+
+  <p class="meta">Surat, Gujarat, India <i>&middot;</i>
+    <a href="mailto:dishantbarot3007@gmail.com">dishantbarot3007@gmail.com</a> <i>&middot;</i>
+    <a href="https://www.linkedin.com/in/dishantbarotGT">linkedin.com/in/dishantbarotGT</a> <i>&middot;</i>
+    <a href="https://dishantxp.github.io">dishantxp.github.io</a></p>
+
+  <h2>Professional Summary</h2>
+  <p>Manager leading a 23-member cross-functional team of developers, QA testers and marketing
+     staff at GT Solution. Owns weekly delivery planning, release readiness and management
+     reporting, and built the team&rsquo;s delivery process from scratch after moving into
+     technology from US healthcare revenue cycle operations.</p>
+
+  <h2>Core Skills</h2>
+  <div class="rows">
+    <p><b>Delivery</b><span>Delivery Management <i class="sep">&middot;</i> Release Management
+       <i class="sep">&middot;</i> Process Improvement <i class="sep">&middot;</i> SDLC
+       <i class="sep">&middot;</i> Agile</span></p>
+    <p><b>Quality</b><span>Quality Assurance (QA) <i class="sep">&middot;</i> Software Testing
+       <i class="sep">&middot;</i> Bug Triage <i class="sep">&middot;</i> Release Readiness</span></p>
+    <p><b>Leadership</b><span>Team Leadership <i class="sep">&middot;</i> KPI &amp; Performance
+       Management <i class="sep">&middot;</i> Stakeholder Management</span></p>
+    <p><b>Business</b><span>Business Analysis <i class="sep">&middot;</i> Requirements Gathering
+       <i class="sep">&middot;</i> Client Onboarding <i class="sep">&middot;</i> Revenue Cycle
+       Management</span></p>
   </div>
 
-  <h2>Summary</h2>
-  <div class="summary">
-    <p>Manager at GT Solution, leading a cross-functional team of 23 across software
-       development, quality assurance and marketing. Responsible for weekly delivery
-       planning, release readiness, management reporting and client pilot onboarding.</p>
-    <p>Moved into technology management from two years in US healthcare revenue cycle
-       operations, and applies that discipline to software delivery: define done before
-       work starts, verify the process rather than trust memory, and keep the plan in
-       one place everyone can see.</p>
-  </div>
-
-  <h2>Experience</h2>
+  <h2>Work Experience</h2>
 
   <div class="job">
-    <div class="when">Sep 2026 —<br />Present</div>
-    <div>
+    <div class="jhead">
       <h3>Manager</h3>
-      <p class="org">GT Solution · Surat, India</p>
-      <ul>
-        <li>Lead a cross-functional team of 23 — developers, QA testers and marketing staff
-            — delivering internal business platforms across communication, performance
-            management and AI-assisted productivity.</li>
-        <li>Run weekly planning and progress tracking across the full team, and prepare
-            consolidated management reports for leadership review.</li>
-        <li>Own release readiness: testing cycles, bug triage, fix verification and
-            sign-off before every release.</li>
-        <li>Built repeatable delivery processes from the ground up — weekly work
-            allocation, structured bug reporting and release checklists.</li>
-        <li>Coordinate pilot outreach and client onboarding with prospective customers,
-            from first demo through to setup.</li>
-        <li>Translate business requirements into clear, testable work items for the
-            development team.</li>
-      </ul>
+      <span class="when">Sep 2026 &ndash; Present</span>
     </div>
+    <p class="org">GT Solution &middot; Surat, Gujarat, India</p>
+    <ul>
+      <li>Lead a cross-functional team of 23 &mdash; developers, QA testers and marketing staff
+          &mdash; delivering internal business platforms for communication, performance and KPI
+          management.</li>
+      <li>Own release readiness end to end: test cycles, bug triage, fix verification and final
+          sign-off.</li>
+      <li>Built the delivery process from scratch &mdash; weekly work allocation, a standard
+          bug-report format and a release checklist used on every release.</li>
+      <li>Run weekly planning across all 23 team members, prepare consolidated reports for
+          leadership, and lead client pilot outreach and onboarding.</li>
+    </ul>
   </div>
 
   <div class="job">
-    <div class="when">Jun 2025 —<br />Sep 2026</div>
-    <div>
+    <div class="jhead">
       <h3>Medical Biller</h3>
-      <p class="org">Ai Practice Management LLC · Ahmedabad, India</p>
-      <ul>
-        <li>Handled end-to-end medical billing for US healthcare providers in a
-            compliance-driven, deadline-bound environment.</li>
-        <li>Processed and submitted claims under strict accuracy requirements, where a
-            single incorrect field results in denial and delayed provider payment.</li>
-        <li>Reviewed and corrected claim errors, tracked denials and followed up through
-            to resolution.</li>
-        <li>Maintained documentation and process consistency in line with US healthcare
-            compliance standards.</li>
-      </ul>
+      <span class="when">Jun 2025 &ndash; Sep 2026</span>
     </div>
+    <p class="org">Ai Practice Management LLC &middot; Ahmedabad, Gujarat, India</p>
+    <ul>
+      <li>Handled end-to-end medical billing for US healthcare providers, where a single
+          incorrect field causes claim denial and delayed payment.</li>
+      <li>Corrected claim errors, tracked denials through to resolution, and kept documentation
+          to US healthcare compliance standards.</li>
+    </ul>
   </div>
 
   <div class="job">
-    <div class="when">Feb 2024 —<br />May 2025</div>
-    <div>
+    <div class="jhead">
       <h3>Medical Billing Specialist</h3>
-      <p class="org">Confiance Business Solutions Inc · Ahmedabad, India</p>
-      <ul>
-        <li>First role in US healthcare revenue cycle management.</li>
-        <li>Prepared and submitted medical claims, verifying patient and insurance details
-            for accuracy before submission.</li>
-        <li>Identified and resolved billing discrepancies and claim rejections.</li>
-      </ul>
+      <span class="when">Feb 2024 &ndash; May 2025</span>
     </div>
+    <p class="org">Confiance Business Solutions Inc &middot; Ahmedabad, Gujarat, India</p>
+    <ul>
+      <li>Prepared and submitted medical claims, verified patient and insurance details, and
+          resolved billing discrepancies and rejections.</li>
+    </ul>
   </div>
 
   <h2>Education</h2>
   <div class="job">
-    <div class="when">2019 — 2022</div>
-    <div>
+    <div class="jhead">
       <h3>Commerce</h3>
-      <p class="org">Veer Narmad South Gujarat University, Surat</p>
-      <p class="d">Studied accounting and commerce.</p>
+      <span class="when">2019 &ndash; 2022</span>
     </div>
+    <p class="org">Veer Narmad South Gujarat University, Surat</p>
   </div>
 
-  <h2>Skills &amp; languages</h2>
-  <div class="cols">
-    <div>
-      <div class="skills">
-        <span>Team Leadership</span><span>Delivery Management</span>
-        <span>Process Improvement</span><span>Quality Assurance</span>
-        <span>Release Management</span><span>Business Analysis</span>
-        <span>Stakeholder Management</span><span>Client Onboarding</span>
-        <span>KPI Management</span><span>Revenue Cycle Management</span>
-        <span>Healthcare Compliance</span><span>Reporting</span>
-      </div>
-    </div>
-    <div>
-      <ul class="langs">
-        <li>Gujarati <em>Native</em></li>
-        <li>Hindi <em>Fluent</em></li>
-        <li>English <em>Professional</em></li>
-      </ul>
-    </div>
+  <h2>Languages</h2>
+  <div class="rows">
+    <p><b>Spoken</b><span>Gujarati &mdash; Native <i class="sep">&middot;</i> Hindi &mdash; Fluent
+       <i class="sep">&middot;</i> English &mdash; Professional</span></p>
   </div>
 
-  <footer>
-    <span>Dishant Barot — Manager, GT Solution</span>
-    <span>dishantxp.github.io</span>
-  </footer>
-
+</main>
 </div>
 
 <script>
 (function(){
-  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+  var b = document.getElementById('print');
+  if (b) b.addEventListener('click', function(){ window.print(); });
+  try{
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
 })();
 </script>
 
