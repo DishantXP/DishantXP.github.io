@@ -130,12 +130,32 @@ section{padding:52px 0; border-top:1px solid var(--line)}
 .sheetbox li{display:flex; gap:12px; padding:7px 0; font-size:15.5px; line-height:1.55;
   border-bottom:1px solid transparent}
 .sheetbox li::before{content:""; flex:none; width:13px; height:13px; margin-top:5px;
-  border:1.5px solid var(--muted); opacity:.75}
+  border:1.5px solid var(--muted); opacity:.75; border-radius:2px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9.5px; line-height:1; transition:background .18s, border-color .18s, color .18s}
 .sheetbox li em{font-style:normal; color:var(--muted); display:block; font-size:14px; margin-top:2px}
 .sheetbox .grp{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
   color:var(--muted); padding:16px 0 5px; border:0}
 .sheetbox .grp::before{display:none}
 .sheetbox li:first-child.grp{padding-top:2px}
+
+/* Tickable items. The class is added by script, so with JavaScript off
+   this stays a plain readable list and nothing claims to be clickable. */
+.sheetbox li[role="checkbox"]{cursor:pointer; margin:0 -9px; padding-left:9px; padding-right:9px;
+  border-radius:5px; transition:color .18s}
+.sheetbox li[role="checkbox"]:hover::before{border-color:var(--accent); opacity:1}
+.sheetbox li[role="checkbox"]:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+.sheetbox li.tick::before{content:"\2713"; background:var(--accent); border-color:var(--accent);
+  color:var(--surface); opacity:1}
+.sheetbox li.tick{color:var(--muted)}
+.sheetbox header .prog{margin-left:auto; font-family:var(--mono); font-size:11px;
+  letter-spacing:.08em; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+.sheetbox header .copy{margin-left:0}
+.reset{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  background:transparent; border:1px solid var(--line); color:var(--muted);
+  padding:6px 11px; cursor:pointer; transition:.25s}
+.reset:hover{color:var(--ink); border-color:var(--accent)}
+.reset[hidden]{display:none}
 
 .end{border-top:1px solid var(--line); margin-top:52px; padding-top:34px}
 .end p{max-width:62ch; color:var(--muted)}
@@ -149,7 +169,10 @@ footer{padding-top:28px; border-top:1px solid var(--line); margin-top:56px;
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition-duration:.01ms !important} }
 
 @media print{
-  .sheet,nav,.copy,.end,.eyebrow{display:none !important}
+  .sheet,nav,.copy,.reset,.end,.eyebrow{display:none !important}
+  .sheetbox li.tick::before{background:transparent; color:#000; border-color:#000}
+  .sheetbox li.tick{color:#000}
+  .sheetbox header .prog{color:#000}
   body{background:#fff; color:#000; font-size:11pt}
   .wrap{max-width:none; padding:0}
   section{padding:14pt 0; break-inside:avoid; border-top:1px solid #ccc}
@@ -187,6 +210,7 @@ footer{padding-top:28px; border-top:1px solid var(--line); margin-top:56px;
          is not in any single line; it is that the same list runs every time, including
          the weeks when nothing goes wrong.</p>
       <p>Copy them. Delete half. Keep what survives contact with your own team.</p>
+      <p>Tick the boxes as you work. They stay in this browser and are sent nowhere.</p>
     </div>
   </div>
 
@@ -198,6 +222,8 @@ footer{padding-top:28px; border-top:1px solid var(--line); margin-top:56px;
     <div class="sheetbox">
       <header>
         <h3>Release checklist</h3>
+        <span class="prog" data-prog="c1" aria-live="polite"></span>
+        <button class="reset" type="button" data-reset="c1" hidden>Reset</button>
         <button class="copy" type="button" data-copy="c1">Copy</button>
       </header>
       <ul id="c1">
@@ -234,6 +260,8 @@ footer{padding-top:28px; border-top:1px solid var(--line); margin-top:56px;
     <div class="sheetbox">
       <header>
         <h3>Weekly planning template</h3>
+        <span class="prog" data-prog="c2" aria-live="polite"></span>
+        <button class="reset" type="button" data-reset="c2" hidden>Reset</button>
         <button class="copy" type="button" data-copy="c2">Copy</button>
       </header>
       <ul id="c2">
@@ -254,6 +282,8 @@ footer{padding-top:28px; border-top:1px solid var(--line); margin-top:56px;
     <div class="sheetbox">
       <header>
         <h3>Bug report format</h3>
+        <span class="prog" data-prog="c3" aria-live="polite"></span>
+        <button class="reset" type="button" data-reset="c3" hidden>Reset</button>
         <button class="copy" type="button" data-copy="c3">Copy</button>
       </header>
       <ul id="c3">
@@ -276,6 +306,8 @@ footer{padding-top:28px; border-top:1px solid var(--line); margin-top:56px;
     <div class="sheetbox">
       <header>
         <h3>Definition of done</h3>
+        <span class="prog" data-prog="c4" aria-live="polite"></span>
+        <button class="reset" type="button" data-reset="c4" hidden>Reset</button>
         <button class="copy" type="button" data-copy="c4">Copy</button>
       </header>
       <ul id="c4">
@@ -328,7 +360,7 @@ footer{padding-top:28px; border-top:1px solid var(--line); margin-top:56px;
       var txt = li.textContent;
       if (note) txt = txt.replace(note.textContent, '').trim();
       if (li.classList.contains('grp')) out.push('', txt.toUpperCase());
-      else out.push('[ ] ' + txt.trim());
+      else out.push((li.classList.contains('tick') ? '[x] ' : '[ ] ') + txt.trim());
     });
     return out.join('\n').trim();
   }
@@ -350,6 +382,72 @@ footer{padding-top:28px; border-top:1px solid var(--line); margin-top:56px;
         document.body.removeChild(ta);
       }
     });
+  });
+
+  /* ---- Tickable checklists -------------------------------------------
+     State lives in localStorage, one key per list, so a half-finished
+     release checklist survives a refresh. Keyed by the item's position,
+     which is stable as long as the list is not reordered; if a list is
+     ever edited, stale ticks beyond its length are simply ignored. */
+  function items(ul){
+    return [].filter.call(ul.children, function(li){ return !li.classList.contains('grp'); });
+  }
+
+  [].forEach.call(document.querySelectorAll('.sheetbox ul'), function (ul) {
+    var id = ul.id, KEY = 'ticks:' + id;
+    var rows = items(ul);
+    var prog = document.querySelector('[data-prog="' + id + '"]');
+    var reset = document.querySelector('[data-reset="' + id + '"]');
+
+    function save(){
+      var on = [];
+      rows.forEach(function(li, i){ if (li.classList.contains('tick')) on.push(i); });
+      try { on.length ? localStorage.setItem(KEY, on.join(',')) : localStorage.removeItem(KEY); }
+      catch (e) {}
+    }
+    function paint(){
+      var n = 0;
+      rows.forEach(function(li){ if (li.classList.contains('tick')) n++; });
+      if (prog) prog.textContent = n + '/' + rows.length;
+      if (reset) reset.hidden = (n === 0);
+    }
+    function set(li, on){
+      li.classList.toggle('tick', on);
+      li.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+
+    var saved = [];
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) saved = raw.split(',').map(Number);
+    } catch (e) {}
+
+    rows.forEach(function (li, i) {
+      li.setAttribute('role', 'checkbox');
+      li.setAttribute('tabindex', '0');
+      set(li, saved.indexOf(i) !== -1);
+
+      li.addEventListener('click', function (ev) {
+        /* let a real text selection stand instead of toggling under it */
+        var sel = window.getSelection && window.getSelection();
+        if (sel && String(sel).length > 0 && li.contains(sel.anchorNode)) return;
+        set(li, !li.classList.contains('tick'));
+        save(); paint();
+      });
+      li.addEventListener('keydown', function (ev) {
+        if (ev.key !== ' ' && ev.key !== 'Enter' && ev.key !== 'Spacebar') return;
+        ev.preventDefault();
+        set(li, !li.classList.contains('tick'));
+        save(); paint();
+      });
+    });
+
+    if (reset) reset.addEventListener('click', function () {
+      rows.forEach(function (li) { set(li, false); });
+      save(); paint();
+    });
+
+    paint();
   });
 })();
 </script>
