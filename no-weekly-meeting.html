@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>How I track 21 people without a weekly meeting — Dishant Barot</title>
+<meta name="description" content="No weekly status meeting for a team of 21. Daily pushes give the facts; I ask two questions, escalate blockers the same day, and write the leadership report myself." />
+<link rel="canonical" href="https://dishantxp.github.io/no-weekly-meeting.html" />
+<meta name="author" content="Dishant Barot" />
+<meta name="theme-color" content="#f6f7f5" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0b0e11" media="(prefers-color-scheme: dark)" />
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+<meta property="og:type" content="article" />
+<meta property="og:title" content="How I track 21 people without a weekly meeting" />
+<meta property="og:description" content="The work already leaves a trace every day. The meeting was reading it out loud." />
+<meta property="og:url" content="https://dishantxp.github.io/no-weekly-meeting.html" />
+<meta property="og:image" content="https://dishantxp.github.io/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;450;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How I track 21 people without a weekly meeting",
+  "description": "No weekly status meeting for a team of 21. Daily pushes give the facts; two questions cover the rest; blockers escalate the same day.",
+  "url": "https://dishantxp.github.io/no-weekly-meeting.html",
+  "author": { "@type": "Person", "name": "Dishant Barot", "@id": "https://dishantxp.github.io/#person" },
+  "publisher": { "@type": "Person", "name": "Dishant Barot" },
+  "inLanguage": "en",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24"
+}
+</script>
+
+<style>
+:root{
+  color-scheme: light;
+  --paper:#f6f7f5; --surface:#ffffff; --ink:#14181b; --muted:#5e6872;
+  --line:#dde1de; --accent:#1a4fd6;
+  --display:"Instrument Serif", Georgia, serif;
+  --body:"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --pad:clamp(20px, 5vw, 56px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#0b0e11; --surface:#121619; --ink:#e8ecef; --muted:#8b959e;
+    --line:#242a2f; --accent:#7ba3ff;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0b0e11; --surface:#121619; --ink:#e8ecef; --muted:#8b959e;
+  --line:#242a2f; --accent:#7ba3ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:88px}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body);
+     font-size:16.5px; line-height:1.62; -webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+.sheet{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(130% 80% at 70% 0%, #000 0%, transparent 70%);
+  mask-image:radial-gradient(130% 80% at 70% 0%, #000 0%, transparent 70%);}
+
+.skip{position:absolute; left:-9999px; background:var(--accent); color:#fff; padding:10px 16px; z-index:100}
+.skip:focus{left:0; top:0}
+
+nav{position:sticky; top:0; z-index:50; border-bottom:1px solid var(--line);
+  background:color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter:saturate(170%) blur(12px)}
+.nav-in{max-width:880px; margin:0 auto; padding:15px var(--pad);
+  display:flex; align-items:baseline; gap:26px}
+.brand{font-family:var(--display); font-size:21px; text-decoration:none; margin-right:auto}
+.brand i{font-style:italic; color:var(--accent)}
+.jump{font-family:var(--mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--muted); text-decoration:none; padding-bottom:3px; position:relative; transition:color .25s}
+.jump::after{content:""; position:absolute; left:0; bottom:0; height:1px; width:0;
+  background:var(--accent); transition:width .32s cubic-bezier(.22,.8,.3,1)}
+.jump:hover{color:var(--ink)} .jump:hover::after{width:100%}
+#theme{align-self:center; width:32px; height:32px; flex:none; cursor:pointer; background:transparent;
+  border:1px solid var(--line); color:var(--muted); font-family:var(--mono); font-size:12px;
+  display:grid; place-items:center; transition:.25s}
+#theme:hover{color:var(--ink); border-color:var(--accent)}
+
+.wrap{max-width:880px; margin:0 auto; padding:0 var(--pad) 110px}
+.head{padding:clamp(52px,9vw,92px) 0 46px}
+.eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted); margin:0 0 22px; display:flex; align-items:center; gap:10px}
+.eyebrow::after{content:""; flex:1; height:1px; background:var(--line); max-width:200px}
+h1{font-family:var(--display); font-weight:400; font-size:clamp(42px,8vw,76px);
+  line-height:1; letter-spacing:-.025em; margin:0 0 22px; text-wrap:balance}
+h1 i{font-style:italic; color:var(--accent)}
+.intro{max-width:62ch}
+.intro p{margin:0 0 16px}
+.intro p:first-of-type{font-size:18.5px}
+
+h2{font-family:var(--display); font-weight:400; font-size:clamp(26px,4vw,34px);
+  letter-spacing:-.015em; margin:0 0 6px; text-wrap:balance}
+.note{color:var(--muted); font-size:15px; margin:0 0 20px; max-width:60ch}
+
+section{padding:52px 0; border-top:1px solid var(--line)}
+.shead{display:flex; align-items:baseline; gap:14px; margin-bottom:4px}
+.snum{font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; color:var(--accent); flex:none}
+
+
+
+/* Article body. One measure, one rhythm; the pull quote is the only
+   thing allowed to break it, and there is at most one per piece. */
+.body{max-width:62ch}
+.body p{margin:0 0 19px}
+.body p:last-child{margin-bottom:0}
+.body b{font-weight:600}
+.pull{font-family:var(--display); font-weight:400; font-size:clamp(23px,3.4vw,29px);
+  line-height:1.26; letter-spacing:-.01em; margin:34px 0; padding-left:24px;
+  border-left:2px solid var(--accent); max-width:24ch}
+
+.end{border-top:1px solid var(--line); margin-top:52px; padding-top:34px}
+.end p{max-width:62ch; color:var(--muted)}
+.back{display:inline-flex; align-items:center; gap:11px; text-decoration:none; font-size:16px;
+  border-bottom:1px solid var(--line); padding-bottom:7px; transition:border-color .3s, gap .3s}
+.back:hover{border-color:var(--accent); gap:17px}
+footer{padding-top:28px; border-top:1px solid var(--line); margin-top:56px;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--muted); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition-duration:.01ms !important} }
+
+@media print{
+  .sheet,nav,.end,.eyebrow{display:none !important}
+  body{background:#fff; color:#000; font-size:11pt}
+  .wrap{max-width:none; padding:0}
+  section{padding:14pt 0; break-inside:avoid; border-top:1px solid #ccc}
+  h1{font-size:28pt} h2{font-size:15pt}
+  a{text-decoration:none; color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="sheet" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="index.html">Dishant <i>Barot</i></a>
+    <a class="jump" href="index.html">Profile</a>
+    <a class="jump" href="cv.html">CV</a>
+    <button id="theme" type="button" aria-label="Switch colour theme">◐</button>
+  </div>
+</nav>
+
+<div class="wrap">
+<main id="main">
+
+  <div class="head">
+    <p class="eyebrow">Working notes &middot; Delivery</p>
+    <h1>How I track 21 people <i>without a weekly meeting</i>.</h1>
+    <div class="intro">
+      <p>I run delivery for 21 people at GT Solution &mdash; developers, AI developers,
+         QA testers, cyber security, marketing and HR. We do not hold a weekly status
+         meeting.</p>
+      <p>That was not a decision I made on principle. A status meeting for 21 people
+         across five kinds of work would mostly have been people waiting their turn to
+         speak. It stayed that way because something else was already doing the job.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="shead"><span class="snum">01</span><h2>The work already leaves a trace</h2></div>
+    <div class="body">
+      <p>Everyone pushes their work to our Git server every day. That matters more than
+         it sounds. It means that before I speak to a single person, I can already see
+         what moved and what did not.</p>
+      <p>So I never have to ask the question that wastes the most time in this job
+         &mdash; <b>did you do it?</b> That answer already exists. What I ask about is
+         only the part the trace cannot show me.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="snum">02</span><h2>Two questions, asked in person</h2></div>
+    <div class="body">
+      <p>I go to people directly. Not a round table, not a form to fill in. I ask two
+         things: how much is done, and what could stop it.</p>
+      <p class="pull">&ldquo;How is it going&rdquo; gets you a feeling. &ldquo;How much
+         is done&rdquo; gets you a number.</p>
+      <p>The difference is not politeness. A number can go into a plan. And to give me
+         one, the person has to look at their own work and judge it &mdash; which is
+         usually the moment the real answer surfaces, before I have asked anything
+         else.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="snum">03</span><h2>Blockers go up, not sideways</h2></div>
+    <div class="body">
+      <p>When something is stuck, it usually cannot be unstuck by the person who is
+         stuck. That is what makes it a blocker rather than a task.</p>
+      <p>So it goes to the team lead or to the CTO the same day, and comes back as a
+         decision. That is most of what I am actually for &mdash; not collecting the
+         status, but acting on the thing the status revealed.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="snum">04</span><h2>I write the report myself</h2></div>
+    <div class="body">
+      <p>The report that goes to leadership is not assembled by a tool. I write it. That
+         is sometimes treated as a gap in the tooling. I do not think it is.</p>
+      <p>Because the daily pushes already tell me what happened, writing the report is
+         not research &mdash; it is judgement. Deciding what leadership actually needs to
+         know, out of everything that moved this week, is the work. It is the last thing
+         I would want automated.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="snum">05</span><h2>It did not work at the start</h2></div>
+    <div class="body">
+      <p>I came into this from outside software. For the first few weeks it took a long
+         time, because I did not yet know how the work flowed &mdash; what depended on
+         what, who to ask, or what a realistic answer sounded like when I heard one.</p>
+      <p>That took two or three weeks of simply doing it. No training. After that the
+         structure was in my head and it stopped being slow.</p>
+      <p>Nothing about the method changed in those three weeks. I had changed. I think
+         that is worth saying plainly, because a process described after it works always
+         reads as though it worked immediately.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><span class="snum">06</span><h2>If you are thinking of dropping yours</h2></div>
+    <div class="body">
+      <p>Ask one question first: does your team&rsquo;s work already leave a trace
+         somewhere, every day, without anyone being asked?</p>
+      <p>If it does, your weekly meeting is probably reading that trace out loud, and
+         you can stop having it.</p>
+      <p>If it does not, the meeting is not your problem. The missing trace is &mdash;
+         and removing the meeting will only make that harder to see.</p>
+    </div>
+  </section>
+
+  <div class="end">
+    <p>This is how one team of 21 works, not a recommendation for yours. If you run
+       something similar and it falls apart in a way I have not hit yet, I would
+       genuinely like to hear about it.</p>
+    <a class="back" href="index.html">Back to profile <span aria-hidden="true">&#8594;</span></a>
+  </div>
+
+</main>
+
+  <footer>
+    <span>Dishant Barot — Manager, GT Solution</span>
+    <span>Surat, India</span>
+    <span>Updated December 2026</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme'), KEY = 'theme';
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  function current(){
+    var s = root.getAttribute('data-theme');
+    if (s) return s;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  btn.addEventListener('click', function(){
+    var n = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n);
+    try { localStorage.setItem(KEY, n); } catch (e) {}
+  });
+
+})();
+</script>
+
+
+<!-- GoatCounter: privacy-friendly analytics, no cookies, no personal data. -->
+<script data-goatcounter="https://dishantbarot.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+</body>
+</html>
